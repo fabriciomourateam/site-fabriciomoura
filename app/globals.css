@@ -226,3 +226,38 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
   .depo__autor small { font-size: 11.5px; }
   .baralho__media { font-size: 14px; }
 }
+
+/* Tabela "tudo que está incluso" (TabelaIncluso) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tab { width: 100%; max-width: 720px; margin: 8px auto 28px; background: var(--ink); border: 1px solid #2a2a2a; border-radius: 6px; overflow: hidden; text-align: left; }
+.tab__foto { position: relative; height: 260px; }
+.tab__foto img { object-fit: cover; object-position: 50% 18%; }
+.tab__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,21,21,0) 45%, var(--ink) 100%); }
+.tab__tabela { width: 100%; border-collapse: collapse; }
+.tab__tabela th, .tab__tabela td { padding: 13px 14px; border-bottom: 1px solid #262626; }
+.tab__tabela thead th { padding-top: 4px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; line-height: 1.25; text-align: center; color: #8a8a8a; border-bottom-color: #333; }
+.tab__tabela tbody th { font-size: 15px; font-weight: 600; color: var(--white); }
+.tab__tabela td { width: 92px; text-align: center; }
+.tab__tabela tbody tr:last-child > * { border-bottom: 0; }
+.tab__tabela .tab__col-nos { background: rgba(246, 199, 17, .08); border-left: 2px solid var(--yellow); border-right: 2px solid var(--yellow); }
+.tab__tabela thead .tab__col-nos { color: var(--yellow); border-top: 2px solid var(--yellow); }
+.tab__tabela tbody tr:last-child .tab__col-nos { border-bottom: 2px solid var(--yellow); }
+.tab__ok, .tab__nao { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 900; font-size: 15px; line-height: 1; }
+.tab__ok { background: var(--yellow); color: var(--black); }
+.tab__ok--cinza { background: #3a3a3a; color: #cfcfcf; }
+.tab__nao { color: #555; font-size: 16px; }
+/* Entrada: linha por linha, check com mola */
+.tab tbody tr { opacity: 0; transform: translateY(10px); }
+.tab .tab__col-nos .tab__ok { transform: scale(0); }
+.tab--vis tbody tr { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i) * 90ms); }
+.tab--vis .tab__col-nos .tab__ok { transform: scale(1); transition: transform .45s cubic-bezier(.34, 1.7, .5, 1); transition-delay: calc(var(--i) * 90ms + 150ms); }
+@media (max-width: 640px) {
+  .tab { margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); }
+  .tab__foto { height: 200px; }
+  .tab__tabela th, .tab__tabela td { padding: 11px 8px; }
+  .tab__tabela tbody th { padding-left: 14px; font-size: 13.5px; }
+  .tab__tabela thead th { font-size: 11px; }
+  .tab__tabela td { width: 74px; }
+  .tab__ok, .tab__nao { width: 23px; height: 23px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .tab tbody tr, .tab .tab__col-nos .tab__ok { opacity: 1; transform: none; transition: none; } }

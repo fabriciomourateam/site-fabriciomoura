@@ -1,6 +1,7 @@
 import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
 import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
+import TabelaIncluso from "./TabelaIncluso";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
@@ -146,7 +147,7 @@ export default async function Landing({ menu = true, page = "home" }) {
 
           <div className="block">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>
-            <ConsultoriaPremium d={c.incluso} />
+            <TabelaIncluso d={c.incluso} />
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
           </div>
 
