@@ -62,6 +62,15 @@ function Avaliacoes({ d, c }) {
     <div className="block avaliacoes">
       <h2 className="display display--yellow">{d.titulo}</h2>
 
+      <div className="avaliacoes__selo">
+        <GoogleG size={30} />
+        <strong className="avaliacoes__nota">{d.nota}</strong>
+        <span className="avaliacoes__selo-info">
+          <span className="estrelas" aria-label={`Nota ${d.nota} de 5`}>★★★★★</span>
+          <span>{d.resumo}</span>
+        </span>
+      </div>
+
       <BaralhoAvaliacoes>
         {d.itens.map((r, i) => (
           <figure key={i} className="depo">
@@ -77,11 +86,6 @@ function Avaliacoes({ d, c }) {
           </figure>
         ))}
       </BaralhoAvaliacoes>
-
-      <p className="baralho__media">
-        <span className="baralho__estrela" aria-hidden="true">★</span>{" "}
-        <strong>{d.nota}</strong> de média · {d.resumo}
-      </p>
 
       {d.link && (
         <p className="avaliacoes__link">
