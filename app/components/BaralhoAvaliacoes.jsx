@@ -3,8 +3,8 @@ import { Children, useCallback, useEffect, useRef, useState } from "react";
 
 // Avaliações em pilha de cartas (efeito de baralho). A cada 2,5 s a carta de cima desliza
 // pro lado, gira um pouco e volta pro fundo, mostrando a próxima. Arrastar (mouse ou dedo)
-// também embaralha. Só anda com a pilha visível e a aba aberta. Com "reduzir movimento"
-// ligado no celular continua passando sozinho, mas troca com um esmaecimento, sem deslizar.
+// também embaralha. Só anda com a pilha visível e a aba aberta. O efeito de descarte vale
+// para todos, inclusive com "reduzir movimento" ligado (pedido do Fabricio 04/12).
 const VISIVEIS = 4; // cartas aparecendo atrás da de cima
 const SAIDA_MS = 320; // tempo da carta indo pro lado
 
@@ -18,8 +18,6 @@ export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
   const ocupado = useRef(false);
   const inicio = useRef(null);
   const ultimaAcao = useRef(0);
-  const [suave, setSuave] = useState(false); // "reduzir movimento" ligado
-  useEffect(() => { setSuave(matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
 
   const embaralhar = useCallback((lado = 1) => {
     if (ocupado.current || total < 2) return;
@@ -103,11 +101,8 @@ export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
         const fundo = Math.min(pos, VISIVEIS);
         let transform = `translate(${fundo * 7 * lado}px, ${fundo * 11}px) rotate(${fundo * 1.6 * lado}deg) scale(${1 - fundo * 0.035})`;
         let transition;
-        let opacity = pos > VISIVEIS ? 0 : 1;
-        if (topo && saindo && suave) {
-          opacity = 0; // reduzir movimento: some no lugar, sem deslizar
-          transition = `opacity ${SAIDA_MS}ms ease`;
-        } else if (topo && saindo) {
+        const opacity = pos > VISIVEIS ? 0 : 1;
+        if (topo && saindo) {
           transform = `translate(${saindo * 118}%, -6%) rotate(${saindo * 14}deg)`;
           transition = `transform ${SAIDA_MS}ms cubic-bezier(.4,.1,.6,1)`;
         } else if (topo && arrasto !== null) {

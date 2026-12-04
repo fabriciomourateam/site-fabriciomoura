@@ -214,7 +214,6 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 .baralho__media { margin: 18px 0 0; font-size: 16px; font-weight: 600; color: #ddd; }
 .baralho__media strong { color: var(--white); font-size: 18px; }
 .baralho__estrela { color: #ff6b5b; font-size: 18px; }
-@media (prefers-reduced-motion: reduce) { .baralho__carta { transition: opacity .3s ease; } }
 @media (max-width: 640px) {
   .baralho { width: min(330px, calc(100% - 56px)); margin: 30px auto 60px; }
   .depo { gap: 10px; padding: 18px 18px 14px; border-radius: 16px; }
