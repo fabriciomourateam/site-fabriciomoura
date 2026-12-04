@@ -215,3 +215,14 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 .baralho__media strong { color: var(--white); font-size: 18px; }
 .baralho__estrela { color: #ff6b5b; font-size: 18px; }
 @media (prefers-reduced-motion: reduce) { .baralho__carta { transition: none; } }
+@media (max-width: 640px) {
+  .baralho { width: min(330px, calc(100% - 56px)); margin: 30px auto 60px; }
+  .depo { gap: 10px; padding: 18px 18px 14px; border-radius: 16px; }
+  .depo__estrelas { font-size: 15px; letter-spacing: 2px; }
+  .depo blockquote { font-size: 15px; line-height: 1.45; }
+  .depo__autor { gap: 10px; padding-top: 10px; }
+  .depo__foto { width: 36px; height: 36px; font-size: 15px; }
+  .depo__autor strong { font-size: 14px; }
+  .depo__autor small { font-size: 11.5px; }
+  .baralho__media { font-size: 14px; }
+}
