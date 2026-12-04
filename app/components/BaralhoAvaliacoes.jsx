@@ -6,7 +6,7 @@ import { Children, useCallback, useEffect, useRef, useState } from "react";
 // também embaralha. Só anda com a pilha visível e a aba aberta. O efeito de descarte vale
 // para todos, inclusive com "reduzir movimento" ligado (pedido do Fabricio 04/12).
 const VISIVEIS = 4; // cartas aparecendo atrás da de cima
-const SAIDA_MS = 320; // tempo da carta indo pro lado
+const SAIDA_MS = 420; // tempo da carta indo pro lado
 
 export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
   const itens = Children.toArray(children);
@@ -95,16 +95,19 @@ export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
       tabIndex={0}
       onKeyDown={aoTeclar}
     >
-      {ordem.map((idx, pos) => {
+      {/* Os cards ficam SEMPRE na mesma ordem no DOM (só a posição visual muda): mover o nó
+          no DOM corta a transição e a carta "pisca" pro fundo em vez de voltar deslizando. */}
+      {itens.map((item, idx) => {
+        const pos = ordem.indexOf(idx);
         const topo = pos === 0;
-        const lado = pos % 2 === 0 ? 1 : -1;
+        const lado = idx % 2 === 0 ? 1 : -1; // inclinação fixa por carta (não fica trocando de lado)
         const fundo = Math.min(pos, VISIVEIS);
         let transform = `translate(${fundo * 7 * lado}px, ${fundo * 11}px) rotate(${fundo * 1.6 * lado}deg) scale(${1 - fundo * 0.035})`;
         let transition;
         const opacity = pos > VISIVEIS ? 0 : 1;
         if (topo && saindo) {
           transform = `translate(${saindo * 118}%, -6%) rotate(${saindo * 14}deg)`;
-          transition = `transform ${SAIDA_MS}ms cubic-bezier(.4,.1,.6,1)`;
+          transition = `transform ${SAIDA_MS}ms cubic-bezier(.3,.7,.4,1)`;
         } else if (topo && arrasto !== null) {
           transform = `translate(${arrasto}px, 0) rotate(${arrasto / 18}deg)`;
           transition = "none";
@@ -125,7 +128,7 @@ export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
             onPointerUp={topo ? aoSoltar : undefined}
             onPointerCancel={topo ? aoSoltar : undefined}
           >
-            {itens[idx]}
+            {item}
           </div>
         );
       })}
