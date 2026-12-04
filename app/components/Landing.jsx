@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
-import ListaAvaliacoes from "./ListaAvaliacoes";
+import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
@@ -62,30 +62,26 @@ function Avaliacoes({ d, c }) {
     <div className="block avaliacoes">
       <h2 className="display display--yellow">{d.titulo}</h2>
 
-      <div className="avaliacoes__selo">
-        <GoogleG size={30} />
-        <strong className="avaliacoes__nota">{d.nota}</strong>
-        <span className="avaliacoes__selo-info">
-          <span className="estrelas" aria-label={`Nota ${d.nota} de 5`}>★★★★★</span>
-          <span>{d.resumo}</span>
-        </span>
-      </div>
-
-      <ListaAvaliacoes>
+      <BaralhoAvaliacoes>
         {d.itens.map((r, i) => (
-          <li key={i} className="avaliacao">
-            <span className="estrelas" aria-hidden="true">★★★★★</span>
+          <figure key={i} className="depo">
+            <span className="depo__estrelas" aria-label="5 estrelas">★★★★★</span>
             <blockquote>{r.texto}</blockquote>
-            <div className="avaliacao__autor">
-              <span className="avaliacao__avatar" aria-hidden="true">{r.nome.charAt(0)}</span>
+            <figcaption className="depo__autor">
+              <span className="depo__foto" aria-hidden="true">{r.nome.charAt(0)}</span>
               <span>
                 <strong>{r.nome}</strong>
-                <small><GoogleG size={12} /> Avaliação no Google</small>
+                <small><GoogleG size={12} /> Aluno · avaliação no Google</small>
               </span>
-            </div>
-          </li>
+            </figcaption>
+          </figure>
         ))}
-      </ListaAvaliacoes>
+      </BaralhoAvaliacoes>
+
+      <p className="baralho__media">
+        <span className="baralho__estrela" aria-hidden="true">★</span>{" "}
+        <strong>{d.nota}</strong> de média · {d.resumo}
+      </p>
 
       {d.link && (
         <p className="avaliacoes__link">
