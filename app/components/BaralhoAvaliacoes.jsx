@@ -105,6 +105,9 @@ export default function BaralhoAvaliacoes({ children, intervalo = 2500 }) {
         let transform = `translate(${fundo * 7 * lado}px, ${fundo * 11}px) rotate(${fundo * 1.6 * lado}deg) scale(${1 - fundo * 0.035})`;
         let transition;
         const opacity = pos > VISIVEIS ? 0 : 1;
+        // A carta que volta pro fundo continua visível enquanto desliza por baixo e só some
+        // depois de escondida atrás das outras (antes sumia no meio do caminho).
+        if (opacity === 0) transition = "transform .55s cubic-bezier(.25,.8,.3,1), opacity .2s .4s";
         if (topo && saindo) {
           transform = `translate(${saindo * 118}%, -6%) rotate(${saindo * 14}deg)`;
           transition = `transform ${SAIDA_MS}ms cubic-bezier(.3,.7,.4,1)`;
