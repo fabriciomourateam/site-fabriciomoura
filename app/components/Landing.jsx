@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
-import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
+import ListaAvaliacoes from "./ListaAvaliacoes";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
@@ -71,21 +71,21 @@ function Avaliacoes({ d, c }) {
         </span>
       </div>
 
-      <BaralhoAvaliacoes>
+      <ListaAvaliacoes>
         {d.itens.map((r, i) => (
-          <figure key={i} className="depo">
-            <span className="depo__estrelas" aria-label="5 estrelas">★★★★★</span>
+          <li key={i} className="avaliacao">
+            <span className="estrelas" aria-hidden="true">★★★★★</span>
             <blockquote>{r.texto}</blockquote>
-            <figcaption className="depo__autor">
-              <span className="depo__foto" aria-hidden="true">{r.nome.charAt(0)}</span>
+            <div className="avaliacao__autor">
+              <span className="avaliacao__avatar" aria-hidden="true">{r.nome.charAt(0)}</span>
               <span>
                 <strong>{r.nome}</strong>
-                <small><GoogleG size={12} /> Aluno · avaliação no Google</small>
+                <small><GoogleG size={12} /> Avaliação no Google</small>
               </span>
-            </figcaption>
-          </figure>
+            </div>
+          </li>
         ))}
-      </BaralhoAvaliacoes>
+      </ListaAvaliacoes>
 
       {d.link && (
         <p className="avaliacoes__link">
