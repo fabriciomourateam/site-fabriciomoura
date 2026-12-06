@@ -2,6 +2,7 @@ import { Anton, Montserrat } from "next/font/google";
 import "./globals.css";
 import { getContent } from "@/lib/content";
 import Tracking from "./components/Tracking";
+import Clarity from "./components/Clarity";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], display: "swap", variable: "--f-display" });
 const montserrat = Montserrat({ subsets: ["latin"], display: "swap", variable: "--f-body", weight: ["400", "500", "600", "700", "800"] });
@@ -30,6 +31,7 @@ export default async function RootLayout({ children }) {
         {children}
         <Tracking ids={c.rastreio} numero={c.contato.whatsapp} msgPadrao={c.contato.msgPadrao}
           mode={process.env.NEXT_PUBLIC_TRACKING_MODE || "smart"} />
+        <Clarity />
         {c.rastreio.metaPixel && (
           <noscript>
             <img height="1" width="1" style={{ display: "none" }} alt=""
