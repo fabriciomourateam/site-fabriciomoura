@@ -83,6 +83,9 @@ p { margin: 0 0 1em; }
 .carousel--tall .carousel__track { grid-auto-columns: calc((100% - 16px) / 2); }
 .carousel--wide .carousel__track { grid-auto-columns: calc((100% - 32px) / 3); }
 .carousel__slide { scroll-snap-align: start; }
+.carousel__link { display: block; cursor: pointer; }
+.hero__link { display: contents; cursor: pointer; }
+.hero__link img { cursor: pointer; }
 .carousel__arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: transparent; color: var(--white); cursor: pointer; display: grid; place-items: center; }
 .carousel__arrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; }
 .carousel__arrow--prev { left: 6px; }
