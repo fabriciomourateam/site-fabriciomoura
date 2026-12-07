@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
-import ListaAvaliacoes from "./ListaAvaliacoes";
+import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
@@ -25,11 +25,13 @@ function Hero({ c }) {
   const { props: { srcSet: mob, ...rest } } = getImageProps({ ...common, src: h.imgMobile.src, width: h.imgMobile.w, height: h.imgMobile.h });
   return (
     <section className="hero">
-      <picture className="hero__media">
-        <source media="(min-width: 768px)" srcSet={desk} sizes="100vw" />
-        <source media="(max-width: 767px)" srcSet={mob} sizes="100vw" />
-        <img {...rest} fetchPriority="high" />
-      </picture>
+      <a className="hero__link" href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} data-cta="hero-foto" aria-label="Falar no WhatsApp">
+        <picture className="hero__media">
+          <source media="(min-width: 768px)" srcSet={desk} sizes="100vw" />
+          <source media="(max-width: 767px)" srcSet={mob} sizes="100vw" />
+          <img {...rest} fetchPriority="high" />
+        </picture>
+      </a>
       <div className="hero__content">
         <h1 className="hero__title">
           {h.selo && <span className="hero__selo">{h.selo}</span>}
@@ -71,21 +73,21 @@ function Avaliacoes({ d, c }) {
         </span>
       </div>
 
-      <ListaAvaliacoes>
+      <BaralhoAvaliacoes>
         {d.itens.map((r, i) => (
-          <li key={i} className="avaliacao">
-            <span className="estrelas" aria-hidden="true">★★★★★</span>
+          <figure key={i} className="depo">
+            <span className="depo__estrelas" aria-label="5 estrelas">★★★★★</span>
             <blockquote>{r.texto}</blockquote>
-            <div className="avaliacao__autor">
-              <span className="avaliacao__avatar" aria-hidden="true">{r.nome.charAt(0)}</span>
+            <figcaption className="depo__autor">
+              <span className="depo__foto" aria-hidden="true">{r.nome.charAt(0)}</span>
               <span>
                 <strong>{r.nome}</strong>
-                <small><GoogleG size={12} /> Avaliação no Google</small>
+                <small><GoogleG size={12} /> Aluno · avaliação no Google</small>
               </span>
-            </div>
-          </li>
+            </figcaption>
+          </figure>
         ))}
-      </ListaAvaliacoes>
+      </BaralhoAvaliacoes>
 
       {d.link && (
         <p className="avaliacoes__link">
@@ -138,7 +140,7 @@ export default async function Landing({ menu = true, page = "home" }) {
         </section>
 
         <section className="dark">
-          {c.resultados1.length > 0 && <Carousel images={c.resultados1} variant="tall" label="Resultados de alunos" />}
+          {c.resultados1.length > 0 && <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Resultados de alunos" />}
 
           <div className="block">
             <h2 className="display display--yellow"><Rich text={c.impede.titulo} /></h2>
@@ -146,7 +148,7 @@ export default async function Landing({ menu = true, page = "home" }) {
             <Cta name="impede" c={c}>{c.impede.botao}</Cta>
           </div>
 
-          {c.resultados2.length > 0 && <Carousel images={c.resultados2} variant="wide" label="Mais resultados de alunos" />}
+          {c.resultados2.length > 0 && <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Mais resultados de alunos" />}
 
           <div className="block">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>

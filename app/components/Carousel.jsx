@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-export default function Carousel({ images, variant, label }) {
+export default function Carousel({ images, variant, label, href }) {
   const track = useRef(null);
   const go = (dir) => {
     const el = track.current;
@@ -22,8 +22,15 @@ export default function Carousel({ images, variant, label }) {
       <ul className="carousel__track" ref={track}>
         {images.map((img, i) => (
           <li className="carousel__slide" key={img.src}>
-            <Image src={img.src} alt={img.alt} width={img.w} height={img.h}
-              sizes={variant === "tall" ? "(max-width: 767px) 80vw, 360px" : "(max-width: 767px) 86vw, 400px"} />
+            {(() => {
+              const pic = (
+                <Image src={img.src} alt={img.alt} width={img.w} height={img.h}
+                  sizes={variant === "tall" ? "(max-width: 767px) 80vw, 360px" : "(max-width: 767px) 86vw, 400px"} />
+              );
+              return href ? (
+                <a className="carousel__link" href={href} data-cta="carrossel-foto" aria-label="Falar no WhatsApp" draggable="false">{pic}</a>
+              ) : pic;
+            })()}
           </li>
         ))}
       </ul>
