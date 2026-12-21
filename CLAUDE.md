@@ -60,6 +60,9 @@ Preferência de escrita: sem travessão (em-dash) em nenhum texto.
 - **27/10: a Action "Importar blog do WordPress" agora é SÓ manual.** Em 26/10 ela rodou sozinha e sobrescreveu os artigos limpos com o texto antigo do WP; a trava tirou 10 artigos do ar (404) e o Google Ads reprovou um sitelink. Não rode sem conferir o diff.
 - 26/10: "como-aumentar-testosterona-naturalmente" virou rascunho (fica só no blog.br); menções de cortisol/hormonal
   em 10 artigos e na celulite-zero reescritas; categoria "Suplementos e hormônios" virou "Suplementos".
+- **Exceção (21/12/2026, pedido do Fabricio):** `PAGINAS_LIBERADAS` em `lib/temas-proibidos.js` libera só a landing
+  `/fim-de-ano/` (página em `blog_posts`, aberta pelo WhatsApp da campanha) para citar o bônus "Protocolo hormonal".
+  Ela sai com noindex/nofollow e fora do sitemap. **Tirar da lista depois de 30/12/2026.**
 
 ## Rastreamento (corrigido 29/09/2026 — LEIA antes de mexer em tag)
 - **O GTM `GTM-NVTZQGZ2` é OBRIGATÓRIO e NÃO é fantasma.** Ele é gerenciado pela agência (as
