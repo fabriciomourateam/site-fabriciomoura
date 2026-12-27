@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
 import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
@@ -20,36 +20,35 @@ function Cta({ children, id, variant = "yellow", name, c }) {
   );
 }
 
-// Topo: ele ao lado do celular com a evolução do aluno.
+// Topo: a arte original; no celular o botão vem logo abaixo dela, na primeira tela (ordem no CSS).
 function Hero({ c }) {
   const h = c.hero;
-  const href = waLink(c.contato.whatsapp, c.contato.msgPadrao);
+  const common = { alt: h.alt, priority: true, sizes: "100vw", quality: 70 };
+  const { props: { srcSet: desk } } = getImageProps({ ...common, src: h.imgDesktop.src, width: h.imgDesktop.w, height: h.imgDesktop.h });
+  const { props: { srcSet: mob, ...rest } } = getImageProps({ ...common, src: h.imgMobile.src, width: h.imgMobile.w, height: h.imgMobile.h });
   return (
-    <section className="topo">
-      <a className="topo__foto" href={href} data-cta="hero-foto" aria-label="Falar no WhatsApp">
-        <Image className="topo__ele" src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 430px, 760px" />
-        <span className="topo__cel"><Image src={h.tela} alt="Tela de evolução do aplicativo" width={585} height={1266} priority sizes="(max-width: 767px) 150px, 280px" /></span>
-        <span className="topo__assina">Consultoria <b>Premium</b></span>
+    <section className="hero">
+      <a className="hero__link" href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} data-cta="hero-foto" aria-label="Falar no WhatsApp">
+        <picture className="hero__media">
+          <source media="(min-width: 768px)" srcSet={desk} sizes="100vw" />
+          <source media="(max-width: 767px)" srcSet={mob} sizes="100vw" />
+          <img {...rest} fetchPriority="high" />
+        </picture>
       </a>
-      <div className="topo__texto">
+      <div className="hero__content">
+        <h1 className="hero__title">
+          {h.selo && <span className="hero__selo">{h.selo}</span>}
+          {h.titulo}
+        </h1>
+        <h2 className="hero__subtitle">{h.subtitulo}</h2>
+        <p className="hero__text"><Rich text={h.texto} /></p>
+        <p className="hero__hint">{h.chamada}</p>
+        <Cta id="hero-cta" name="hero" c={c}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}</Cta>
         {c.avaliacoes?.mostrar && (
-          <a className="topo__google" href="#avaliacoes">
+          <a className="hero__google" href="#avaliacoes">
             <GoogleG size={18} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
           </a>
         )}
-        <h1 className="topo__titulo">
-          {h.selo && <span className="topo__selo">{h.selo}</span>}
-          <span className="topo__chamada"><Rich text={h.titulo} strongClass="topo__ouro" /></span>
-        </h1>
-        <h2 className="topo__sub">{h.subtitulo}</h2>
-        <a id="hero-cta" className="btn btn--yellow btn--cta btn--topo" href={href} data-cta="hero">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}
-        </a>
-        <ul className="topo__numeros">
-          {h.numeros.map((x) => <li key={x.t}><strong>{x.n}</strong><span>{x.t}</span></li>)}
-        </ul>
-        <a className="topo__ver" href="#resultados">{h.ver}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
-        <p className="topo__apoio"><Rich text={h.texto} /></p>
       </div>
     </section>
   );
