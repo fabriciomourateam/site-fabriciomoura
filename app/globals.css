@@ -391,3 +391,26 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
   .cenas li::after { left: 14px; right: 14px; }
   .cenas h3 { font-size: 23px; }
 }
+/* PC e tablet: foto grande ao lado do título, texto e números; a fala assinada ocupa a largura toda embaixo */
+@media (min-width: 768px) {
+  .quem { grid-template-columns: 460px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  .quem__texto { display: contents; }
+  .quem__foto { grid-column: 1; grid-row: 1 / span 5; }
+  .quem__foto::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, #000); }
+  .quem__texto > * { grid-column: 2; min-width: 0; }
+  .quem__texto > .quem__fala { grid-column: 1 / -1; margin-top: 8px; padding: 28px 34px 20px; }
+  .quem__numeros { margin: 18px 0 20px; }
+  .quem__sub { margin-bottom: 10px; }
+  .quem__espec { margin-bottom: 14px; }
+  .quem .quem__texto .quem__assina { margin-top: 12px; padding-top: 12px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .quem { grid-template-columns: 330px minmax(0, 1fr); gap: 0 26px; }
+  .quem__foto { grid-row: 1 / span 3; }
+  .quem .quem__titulo { font-size: 44px; }
+  .quem__texto > .quem__sub, .quem__texto > .quem__espec { grid-column: 1 / -1; }
+  .quem__sub { margin-top: 4px; }
+  .quem__espec { margin-bottom: 14px; }
+  .quem__foto { margin-bottom: 0; }
+  .quem__texto > .quem__fala { margin-top: 6px; }
+}
