@@ -21,25 +21,29 @@ function Cta({ children, id, variant = "yellow", name, c }) {
   );
 }
 
-function Hero({ c }) {
+// Modelos do topo (hero.modelo): "estudio" (luz de estúdio e aro fino), "salao" (salão escuro fora de foco)
+// e "app" (ele ao lado do celular com a evolução do aluno).
+function Hero({ c, modelo }) {
   const h = c.hero;
+  const m = modelo || h.modelo;
   const href = waLink(c.contato.whatsapp, c.contato.msgPadrao);
   return (
-    <section className="topo">
+    <section className={`topo topo--${m}`}>
       <a className="topo__foto" href={href} data-cta="hero-foto" aria-label="Falar no WhatsApp">
-        <picture className="topo__cena">
-          <source media="(min-width: 768px)" type="image/avif" srcSet={`${h.cena.pc}.avif`} />
-          <source media="(min-width: 768px)" srcSet={`${h.cena.pc}.webp`} />
-          <source type="image/avif" srcSet={`${h.cena.celular}.avif`} />
-          <img src={`${h.cena.celular}.webp`} alt="" width="820" height="620" fetchPriority="high" />
-        </picture>
-        <span className="topo__luz" aria-hidden="true" />
-        <span className="topo__faiscas" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} />)}</span>
+        {m === "salao" && (
+          <picture className="topo__cena">
+            <source media="(min-width: 768px)" type="image/avif" srcSet={`${h.cena.pc}.avif`} />
+            <source media="(min-width: 768px)" srcSet={`${h.cena.pc}.webp`} />
+            <source type="image/avif" srcSet={`${h.cena.celular}.avif`} />
+            <img src={`${h.cena.celular}.webp`} alt="" width="820" height="620" />
+          </picture>
+        )}
+        {m === "estudio" && <span className="topo__aro" aria-hidden="true" />}
         <Image className="topo__ele" src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 430px, 760px" />
-        <picture>
-          <source type="image/avif" srcSet={`${h.letreiro}.avif`} />
-          <img className="topo__letreiro" src={`${h.letreiro}.webp`} alt="Consultoria Premium" width="720" height="209" />
-        </picture>
+        {m === "app" && (
+          <span className="topo__cel"><Image src={h.tela} alt="Tela de evolução do aplicativo" width={585} height={1266} priority sizes="(max-width: 767px) 150px, 280px" /></span>
+        )}
+        <span className="topo__assina">Consultoria <b>Premium</b></span>
       </a>
       <div className="topo__texto">
         {c.avaliacoes?.mostrar && (
@@ -49,7 +53,7 @@ function Hero({ c }) {
         )}
         <h1 className="topo__titulo">
           {h.selo && <span className="topo__selo">{h.selo}</span>}
-          <span className="topo__ouro">{h.titulo}</span>
+          <span className="topo__chamada"><Rich text={h.titulo} strongClass="topo__ouro" /></span>
         </h1>
         <h2 className="topo__sub">{h.subtitulo}</h2>
         <a id="hero-cta" className="btn btn--yellow btn--cta btn--topo" href={href} data-cta="hero">
@@ -58,6 +62,7 @@ function Hero({ c }) {
         <ul className="topo__numeros">
           {h.numeros.map((x) => <li key={x.t}><strong>{x.n}</strong><span>{x.t}</span></li>)}
         </ul>
+        <a className="topo__ver" href="#resultados">{h.ver}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
         <p className="topo__apoio"><Rich text={h.texto} /></p>
       </div>
     </section>
@@ -135,7 +140,7 @@ function Schema({ c }) {
 }
 
 // page: "home" | "esportivo" | "online" (páginas de campanha em lib/defaults.js > paginas)
-export default async function Landing({ menu = true, page = "home" }) {
+export default async function Landing({ menu = true, page = "home", modelo }) {
   const c = await getPage(page);
   const wa = (msg) => waLink(c.contato.whatsapp, msg);
   return (
@@ -148,7 +153,7 @@ export default async function Landing({ menu = true, page = "home" }) {
 
       <Schema c={c} />
       <main>
-        <Hero c={c} />
+        <Hero c={c} modelo={modelo} />
 
         <section className="pain">
           <h2 className="display"><Rich text={c.dor.titulo} /></h2>

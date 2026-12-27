@@ -92,7 +92,7 @@ export default function Objetivos({ d, href }) {
   };
 
   return (
-    <section className="obj" aria-label="Resultados por objetivo">
+    <section id="resultados" className="obj" aria-label="Resultados por objetivo">
       <div className="obj__topo">
         <h2 className="display"><Rich text={d.titulo} strongClass="display--yellow" /></h2>
         <p>{d.texto}</p>
