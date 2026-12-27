@@ -2,7 +2,8 @@ import { getImageProps } from "next/image";
 import Carousel from "./Carousel";
 import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
-import { ConsultoriaPremium, QuemE } from "./Posters";
+import Incluso from "./Incluso";
+import { QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
 import TopNav from "./TopNav";
 import { getPage } from "@/lib/content";
@@ -18,6 +19,7 @@ function Cta({ children, id, variant = "yellow", name, c }) {
   );
 }
 
+// Topo: a arte original; no celular o botão vem logo abaixo dela, na primeira tela (ordem no CSS).
 function Hero({ c }) {
   const h = c.hero;
   const common = { alt: h.alt, priority: true, sizes: "100vw", quality: 70 };
@@ -40,7 +42,12 @@ function Hero({ c }) {
         <h2 className="hero__subtitle">{h.subtitulo}</h2>
         <p className="hero__text"><Rich text={h.texto} /></p>
         <p className="hero__hint">{h.chamada}</p>
-        <Cta id="hero-cta" name="hero" c={c}>{h.botao}</Cta>
+        <Cta id="hero-cta" name="hero" c={c}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}</Cta>
+        {c.avaliacoes?.mostrar && (
+          <a className="hero__google" href="#avaliacoes">
+            <GoogleG size={18} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
+          </a>
+        )}
       </div>
     </section>
   );
@@ -61,7 +68,7 @@ function GoogleG({ size = 18 }) {
 function Avaliacoes({ d, c }) {
   if (!d?.mostrar || !d.itens?.length) return null;
   return (
-    <div className="block avaliacoes">
+    <div id="avaliacoes" className="block avaliacoes">
       <h2 className="display display--yellow">{d.titulo}</h2>
 
       <div className="avaliacoes__selo">
@@ -73,7 +80,7 @@ function Avaliacoes({ d, c }) {
         </span>
       </div>
 
-      <BaralhoAvaliacoes>
+      <BaralhoAvaliacoes intervalo={5000}>
         {d.itens.map((r, i) => (
           <figure key={i} className="depo">
             <span className="depo__estrelas" aria-label="5 estrelas">★★★★★</span>
@@ -132,42 +139,58 @@ export default async function Landing({ menu = true, page = "home" }) {
       <main>
         <Hero c={c} />
 
+        <section id="resultados" className="dark prova">
+          <h2 className="display display--yellow">{c.prova.titulo}</h2>
+          <p className="prova__texto"><Rich text={c.prova.texto} /></p>
+          <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Resultados de alunos" />
+          <Cta name="resultados" c={c}>{c.prova.botao}</Cta>
+        </section>
+
         <section className="pain">
           <h2 className="display"><Rich text={c.dor.titulo} /></h2>
-          <p className="pain__questions"><Rich text={c.dor.perguntas} /></p>
+          <ul className="pain__lista">
+            {c.dor.perguntas.split("\n").map((q) => <li key={q}><span><Rich text={q} /></span></li>)}
+          </ul>
           <Paragraphs text={c.dor.texto} />
           <Cta variant="black" name="dor" c={c}>{c.dor.botao}</Cta>
         </section>
 
         <section className="dark">
-          {c.resultados1.length > 0 && <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Resultados de alunos" />}
-
-          <div className="block">
-            <h2 className="display display--yellow"><Rich text={c.impede.titulo} /></h2>
-            <Paragraphs text={c.impede.texto} />
-            <Cta name="impede" c={c}>{c.impede.botao}</Cta>
-          </div>
-
-          {c.resultados2.length > 0 && <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Mais resultados de alunos" />}
-
-          <div className="block">
+          <div className="block block--incluso">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>
-            <ConsultoriaPremium d={c.incluso} />
+            <Incluso d={c.incluso} filme={c.filme} />
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
-          </div>
-
-          <div className="block">
-            <hr className="rule" />
-            <QuemE d={c.quemE} />
-            <Cta name="quem-e" c={c}>{c.quemE.botao}</Cta>
           </div>
 
           <Avaliacoes d={c.avaliacoes} c={c} />
 
+          <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Mais resultados de alunos" />
+
+          <div className="block block--quem">
+            <QuemE d={c.quemE} legal={c.rodape.legal.split("\n")[0].replace("Fabricio Moura, ", "")} />
+            <Cta name="quem-e" c={c}>{c.quemE.botao}</Cta>
+          </div>
+
           {c.pratica?.titulo && (
             <div className="block pratica">
               <h2 className="display display--yellow"><Rich text={c.pratica.titulo} /></h2>
-              <Paragraphs text={c.pratica.texto} />
+              {c.pratica.texto && <Paragraphs text={c.pratica.texto} />}
+              {c.pratica.intro && <p className="pratica__intro"><Rich text={c.pratica.intro} /></p>}
+              {c.pratica.cenas?.length > 0 && (
+                <>
+                  <ul className="cenas">
+                    {c.pratica.cenas.map((x) => (
+                      <li key={x.q}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={CENA_ICONES[x.icone]} /></svg>
+                        <h3>{x.q}</h3>
+                        <p><Rich text={x.a} /></p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pratica__fecho"><Rich text={c.pratica.fecho} /></p>
+                  <Cta name="pratica" c={c}>{c.pratica.botao}</Cta>
+                </>
+              )}
             </div>
           )}
 
@@ -191,7 +214,7 @@ export default async function Landing({ menu = true, page = "home" }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={IG_ICON} /></svg>
           </a>
         </div>
-        <p>Todos os direitos reservados. ®️<br />{new Date().getFullYear()}</p>
+        <p>© Todos os direitos reservados<br />{new Date().getFullYear()}</p>
         <p className="footer__legal"><Rich text={c.rodape.legal} /></p>
         <p className="footer__links">
           <a href="/politica-de-privacidade/">Política de privacidade</a> · <a href="/termos-de-uso/">Termos de uso</a> · <a href="/contato/">Contato</a>
@@ -204,5 +227,12 @@ export default async function Landing({ menu = true, page = "home" }) {
   );
 }
 
+// Ícones do "na prática": talheres, halter, gráfico descendo e conversa
+const CENA_ICONES = {
+  dieta: "M8 3v7a2.5 2.5 0 0 1-5 0V3M5.5 3v18M19 3c-3 1-5 4-5 8v3h5V3ZM19 14v7",
+  treino: "M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12",
+  evolucao: "M3 4v16h18M7 8l4 4 3-2 5 6M19 12.5V16h-3.5",
+  time: "M4 5h16v11h-9l-5 4v-4H4V5ZM8 9h8M8 12.5h5",
+};
 const WA_ICON = "M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4Z";
 const IG_ICON = "M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.8A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1Zm6-8a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM21.1 8.2a5.4 5.4 0 0 0-1.5-3.8 5.5 5.5 0 0 0-3.8-1.5C14.3 2.8 9.7 2.8 8.2 2.9a5.5 5.5 0 0 0-3.8 1.5 5.5 5.5 0 0 0-1.5 3.8c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.5 5.5 0 0 0 3.8 1.5c1.5.1 6.1.1 7.6 0a5.4 5.4 0 0 0 3.8-1.5 5.5 5.5 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6Zm-2 9.2a3.1 3.1 0 0 1-1.8 1.8c-1.2.5-4.1.4-5.3.4s-4.2.1-5.3-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.4s-.1-4.2.4-5.3a3.1 3.1 0 0 1 1.8-1.8c1.2-.5 4.1-.4 5.3-.4s4.2-.1 5.3.4a3.1 3.1 0 0 1 1.8 1.8c.5 1.2.4 4.1.4 5.3s.1 4.2-.4 5.4Z";
