@@ -52,14 +52,14 @@ p { margin: 0 0 1em; }
 /* luz de estúdio atrás dele */
 .topo__foto::before { content: ""; position: absolute; z-index: -1; inset: -10% -25%; background: radial-gradient(44% 52% at 50% 42%, #55462c, #2c2417 46%, #12100b 74%, transparent); }
 .topo__ele { position: absolute; left: 50%; bottom: 0; height: 90%; width: auto; max-width: none; transform: translateX(-49%); }
-.topo__foto::after { content: ""; position: absolute; inset: auto -25% 0; height: 38%; background: linear-gradient(transparent, rgba(8,7,6,.82) 66%, #080706); }
+.topo__foto::after { content: ""; position: absolute; inset: auto -70% 0; height: 38%; background: linear-gradient(transparent, rgba(8,7,6,.82) 66%, #080706); }
 .topo__assina { position: absolute; z-index: 1; left: 0; right: 0; bottom: 7%; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 15px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; white-space: pre; color: #f3ede0; }
 .topo__assina b { margin-left: -14px; font-weight: 700; color: var(--ouro); }
 .topo__assina::before, .topo__assina::after { content: ""; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--ouro)); }
 .topo__assina::after { transform: scaleX(-1); }
 .topo .topo__ele { transform: translateX(-62%); }
 /* a foto termina reta nos lados: some aos poucos */
-@media (min-width: 768px) { .topo__ele { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } }
+@media (min-width: 768px) { .topo__ele { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 68%, transparent 85%); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 68%, transparent 85%); } }
 .topo__cel { position: absolute; right: 7%; top: 12%; width: 31%; padding: 5px; border-radius: 34px; background: linear-gradient(150deg, #8d8778, #2a2722 30%, #15130f 60%, #6d6655); box-shadow: 0 30px 60px rgba(0,0,0,.6); transform: rotate(4deg); }
 .topo__cel img { display: block; width: 100%; height: auto; border-radius: 29px; }
 .topo__texto { width: min(100%, 1240px); margin: 0 auto; padding: 44px 24px; }
