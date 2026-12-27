@@ -231,23 +231,30 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 /* ---------- Quem é ---------- */
 .block--quem { max-width: 1080px; padding-top: 24px; }
 .quem { display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: center; text-align: left; margin-bottom: 28px; }
+@media (min-width: 768px) and (max-width: 1023px) { .quem { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 28px; } .quem__numeros li { padding: 0 6px; } }
 .quem__foto { position: relative; border-radius: 20px; overflow: hidden; background: #000; }
 .quem__foto img { width: 100%; }
 .quem__titulo { margin: 0 0 18px; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--yellow); font-size: clamp(40px, 4.4vw, 58px); line-height: 1.1; }
 .quem__titulo span { display: block; }
 .quem .quem__texto p { font-weight: 500; font-size: 16px; line-height: 1.65; color: #e4e4e4; }
 .quem__texto b { color: #fff; font-weight: 800; }
-.quem__numeros { list-style: none; margin: 22px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.quem__numeros li { padding: 14px 12px; border-radius: 14px; background: #131313; border: 1px solid rgba(246,199,17,.28); }
-.quem__numeros strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: 36px; line-height: 1.1; color: var(--yellow); }
-.quem__numeros span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.35; font-weight: 600; color: #cfcfcf; }
-.quem__sub { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
-.quem__espec { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
-.quem__espec li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.4; }
-.quem .quem__texto .quem__convite { color: var(--yellow); font-weight: 700; }
-.quem .quem__texto .quem__legal { margin: 0; padding-top: 14px; border-top: 1px solid #2b2b2b; font-size: 13px; color: #bdbdbd; }
+/* números: faixa única com fios dourados */
+.quem__numeros { list-style: none; margin: 28px 0 30px; padding: 20px 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); border: solid transparent; border-width: 1px 0; border-image: linear-gradient(90deg, transparent, rgba(246,199,17,.75) 20% 80%, transparent) 1; }
+.quem__numeros li { padding: 0 14px; border-left: 1px solid rgba(246,199,17,.25); text-align: center; }
+.quem__numeros li:first-child { border-left: 0; }
+.quem__numeros strong { display: block; font-family: var(--f-display); font-weight: 400; font-size: 50px; line-height: 1.12; color: var(--yellow); background: linear-gradient(180deg, #ffe97a 20%, #e9ae06 85%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.quem__numeros span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; font-weight: 600; color: #d6d6d6; }
+.quem__sub { margin: 0 0 14px; font-size: 17px; font-weight: 800; }
+.quem__espec { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quem__espec li { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(246,199,17,.16), rgba(246,199,17,.04) 60%); font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.quem__espec svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--yellow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* fala dele, assinada */
+.quem__fala { position: relative; padding: 34px 22px 20px; border-radius: 20px; background: radial-gradient(120% 90% at 0 0, #3a2c06, #15120a 55%, #101010); }
+.quem__fala::before { content: "\201C"; position: absolute; left: 18px; top: -10px; font-family: var(--f-display); font-size: 84px; line-height: 1; color: var(--yellow); }
+.quem .quem__texto .quem__convite { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 800; color: #ffd93b; }
+.quem .quem__texto .quem__assina { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(246,199,17,.25); font-size: 12.5px; line-height: 1.5; color: #cfcfcf; }
+.quem__assina strong { display: block; font-size: 16px; color: #fff; }
 
-/* ---------- Filme do aplicativo ---------- */
 @media (max-width: 767px) {
   .block--quem { padding: 8px 20px 44px; }
   .quem { display: block; }
@@ -256,16 +263,30 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
   .quem__foto::after { content: ""; position: absolute; inset: auto 0 0; height: 200px; background: linear-gradient(transparent, #000 88%); }
   .quem__texto { position: relative; margin-top: -84px; }
   .quem__titulo { font-size: 46px; margin-bottom: 14px; }
-  .quem__numeros { gap: 8px; }
-  .quem__numeros li { padding: 12px 10px; }
-  .quem__numeros strong { font-size: 32px; }
+  .quem__numeros li { padding: 0 8px; }
+  .quem__numeros strong { font-size: 44px; }
   .quem__numeros span { font-size: 12px; }
+  .quem__espec li { padding: 10px; gap: 10px; font-size: 13.5px; }
 }
 
 /* ---------- Texto "na prática" (páginas de campanha) ---------- */
 .pratica { padding-top: 16px; padding-bottom: 8px; text-align: left; }
-.pratica .display { text-align: center; font-size: clamp(24px, 3.2vw, 34px); max-width: 34ch; }
+.pratica .display { text-wrap: balance; text-align: center; font-size: clamp(24px, 3.2vw, 34px); max-width: 34ch; }
 .pratica p { font-weight: 500; font-size: 15px; line-height: 1.65; margin: 0 0 14px; color: #ddd; }
+/* passos ligados por uma linha: em pé no celular, deitados no computador */
+.passos { list-style: none; counter-reset: p; margin: 26px auto 8px; padding: 0; max-width: 1040px; }
+.passos li { counter-increment: p; position: relative; padding: 0 0 26px 62px; }
+.passos li::before { content: counter(p); position: absolute; z-index: 1; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffdf4a, #f3bb06); color: #111; font: 400 21px/1 var(--f-display); }
+.passos li:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: 42px; bottom: 0; width: 2px; background: linear-gradient(var(--yellow), rgba(246,199,17,.25)); }
+.passos h3 { margin: 0 0 4px; padding-top: 6px; font-family: var(--f-display); font-weight: 400; font-size: 25px; line-height: 1.2; text-transform: uppercase; color: #fff; }
+.pratica .passos p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.passos b { color: #fff; font-weight: 800; }
+@media (min-width: 768px) {
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .passos li { padding: 56px 0 10px; }
+  .passos li:not(:last-child)::after { left: 42px; right: -32px; top: 20px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--yellow), rgba(246,199,17,.25)); }
+}
+
 
 
 /* Depoimentos em pilha de cartas (BaralhoAvaliacoes) */

@@ -175,7 +175,12 @@ export default async function Landing({ menu = true, page = "home" }) {
           {c.pratica?.titulo && (
             <div className="block pratica">
               <h2 className="display display--yellow"><Rich text={c.pratica.titulo} /></h2>
-              <Paragraphs text={c.pratica.texto} />
+              {c.pratica.texto && <Paragraphs text={c.pratica.texto} />}
+              {c.pratica.passos?.length > 0 && (
+                <ol className="passos">
+                  {c.pratica.passos.map((x) => <li key={x.t}><h3>{x.t}</h3><p><Rich text={x.d} /></p></li>)}
+                </ol>
+              )}
             </div>
           )}
 
