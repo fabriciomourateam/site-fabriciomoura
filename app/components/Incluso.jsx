@@ -27,7 +27,9 @@ export default function Incluso({ d, filme }) {
           <li className="incl__cartao">
             <Filme d={filme} />
             <h3>{filme.nome}</h3>
-            <p>{filme.texto}</p>
+            <ul className="incl__lista">
+              {filme.itens.map((t) => <li key={t}><Check /><span>{t}</span></li>)}
+            </ul>
           </li>
         )}
         {d.capitulos.map((c) => (

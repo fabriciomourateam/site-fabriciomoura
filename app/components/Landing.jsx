@@ -43,6 +43,7 @@ function Hero({ c }) {
         <p className="hero__text"><Rich text={h.texto} /></p>
         <p className="hero__hint">{h.chamada}</p>
         <Cta id="hero-cta" name="hero" c={c}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}</Cta>
+        <p className="hero__abre">{h.abre}</p>
         {c.avaliacoes?.mostrar && (
           <a className="hero__google" href="#avaliacoes">
             <GoogleG size={18} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
@@ -80,7 +81,7 @@ function Avaliacoes({ d, c }) {
         </span>
       </div>
 
-      <BaralhoAvaliacoes>
+      <BaralhoAvaliacoes intervalo={5000}>
         {d.itens.map((r, i) => (
           <figure key={i} className="depo">
             <span className="depo__estrelas" aria-label="5 estrelas">★★★★★</span>
@@ -139,38 +140,37 @@ export default async function Landing({ menu = true, page = "home" }) {
       <main>
         <Hero c={c} />
 
+        <section id="resultados" className="dark prova">
+          <h2 className="display display--yellow">{c.prova.titulo}</h2>
+          <p className="prova__texto"><Rich text={c.prova.texto} /></p>
+          <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Resultados de alunos" />
+          <Cta name="resultados" c={c}>{c.prova.botao}</Cta>
+        </section>
+
         <section className="pain">
           <h2 className="display"><Rich text={c.dor.titulo} /></h2>
-          <p className="pain__questions"><Rich text={c.dor.perguntas} /></p>
+          <ul className="pain__lista">
+            {c.dor.perguntas.split("\n").map((q) => <li key={q}><span><Rich text={q} /></span></li>)}
+          </ul>
           <Paragraphs text={c.dor.texto} />
           <Cta variant="black" name="dor" c={c}>{c.dor.botao}</Cta>
         </section>
 
         <section className="dark">
-          <div id="resultados">
-            {c.resultados1.length > 0 && <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Resultados de alunos" />}
-          </div>
-
-          <div className="block">
-            <h2 className="display display--yellow"><Rich text={c.impede.titulo} /></h2>
-            <Paragraphs text={c.impede.texto} />
-            <Cta name="impede" c={c}>{c.impede.botao}</Cta>
-          </div>
-
-          {c.resultados2.length > 0 && <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Mais resultados de alunos" />}
-
           <div className="block block--incluso">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>
             <Incluso d={c.incluso} filme={c.filme} />
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
           </div>
 
+          <Avaliacoes d={c.avaliacoes} c={c} />
+
+          <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Mais resultados de alunos" />
+
           <div className="block block--quem">
             <QuemE d={c.quemE} legal={c.rodape.legal.split("\n")[0].replace("Fabricio Moura, ", "")} />
             <Cta name="quem-e" c={c}>{c.quemE.botao}</Cta>
           </div>
-
-          <Avaliacoes d={c.avaliacoes} c={c} />
 
           {c.pratica?.titulo && (
             <div className="block pratica">
@@ -215,7 +215,7 @@ export default async function Landing({ menu = true, page = "home" }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={IG_ICON} /></svg>
           </a>
         </div>
-        <p>Todos os direitos reservados. ®️<br />{new Date().getFullYear()}</p>
+        <p>© Todos os direitos reservados<br />{new Date().getFullYear()}</p>
         <p className="footer__legal"><Rich text={c.rodape.legal} /></p>
         <p className="footer__links">
           <a href="/politica-de-privacidade/">Política de privacidade</a> · <a href="/termos-de-uso/">Termos de uso</a> · <a href="/contato/">Contato</a>
