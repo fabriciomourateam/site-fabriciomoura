@@ -50,7 +50,7 @@ export default function AppFilme({ d }) {
       <div className="filme__texto">
         <h2 className="display"><Rich text={d.titulo} strongClass="display--yellow" /></h2>
         <p>{d.texto}</p>
-        <ul>{d.itens.map((t) => <li key={t}>{t}</li>)}</ul>
+        {d.itens.length > 0 && <ul>{d.itens.map((t) => <li key={t}>{t}</li>)}</ul>}
       </div>
       <div className="filme__quadro">
         <video ref={ref} muted loop playsInline preload="none"

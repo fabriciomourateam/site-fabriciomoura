@@ -2,7 +2,8 @@ import Image from "next/image";
 import Carousel from "./Carousel";
 import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
-import { ConsultoriaPremium, QuemE } from "./Posters";
+import Incluso from "./Incluso";
+import { QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
 import Objetivos from "./Objetivos";
 import AppFilme from "./AppFilme";
@@ -26,8 +27,19 @@ function Hero({ c }) {
   return (
     <section className="topo">
       <a className="topo__foto" href={href} data-cta="hero-foto" aria-label="Falar no WhatsApp">
-        <span className="topo__marca" aria-hidden="true"><small>Consultoria</small>Premium</span>
-        <Image src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 460px, 900px" />
+        <picture className="topo__cena">
+          <source media="(min-width: 768px)" type="image/avif" srcSet={`${h.cena.pc}.avif`} />
+          <source media="(min-width: 768px)" srcSet={`${h.cena.pc}.webp`} />
+          <source type="image/avif" srcSet={`${h.cena.celular}.avif`} />
+          <img src={`${h.cena.celular}.webp`} alt="" width="820" height="620" fetchPriority="high" />
+        </picture>
+        <span className="topo__luz" aria-hidden="true" />
+        <span className="topo__faiscas" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} />)}</span>
+        <Image className="topo__ele" src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 430px, 760px" />
+        <picture>
+          <source type="image/avif" srcSet={`${h.letreiro}.avif`} />
+          <img className="topo__letreiro" src={`${h.letreiro}.webp`} alt="Consultoria Premium" width="720" height="209" />
+        </picture>
       </a>
       <div className="topo__texto">
         {c.avaliacoes?.mostrar && (
@@ -156,9 +168,9 @@ export default async function Landing({ menu = true, page = "home" }) {
 
           {c.resultados2.length > 0 && <Carousel images={c.resultados2} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="wide" label="Mais resultados de alunos" />}
 
-          <div className="block">
+          <div className="block block--incluso">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>
-            <ConsultoriaPremium d={c.incluso} />
+            <Incluso d={c.incluso} />
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
           </div>
 

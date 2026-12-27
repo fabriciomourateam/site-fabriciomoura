@@ -123,7 +123,7 @@ export default function Objetivos({ d, href }) {
           {grupo.alunos.map((n, i) => (
             <li key={n}>
               <button type="button" aria-pressed={i === caso} aria-label={`Ver aluno ${i + 1}: ${d.alunos[n].n} ${d.alunos[n].t}`} onClick={() => setCaso(i)}>
-                <img src={foto(n, "depois")} alt="" width="72" height="96" loading="lazy" draggable="false" />
+                <img src={foto(n, "mini")} alt="" width="72" height="96" loading="lazy" draggable="false" />
               </button>
             </li>
           ))}

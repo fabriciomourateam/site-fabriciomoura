@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { Rich } from "@/lib/rich";
 
-// Recriação em texto das artes "Consultoria Premium" e "Quem é".
-// Todas as medidas estão em pixels da arte original (1080 x 1182) e escalam com a largura (var --u).
-const Check = () => (
+// Bloco "Quem é" em texto e a marca de confirmação usada também no Incluso.
+export const Check = () => (
   <svg className="pst-check" viewBox="0 0 24 24" aria-hidden="true">
     <rect x="1" y="1" width="22" height="22" rx="3" />
     <path d="M6 12.5l4 4 8-9" />
@@ -11,18 +10,6 @@ const Check = () => (
 );
 
 const lines = (t = "") => String(t).split("\n");
-
-export function ConsultoriaPremium({ d }) {
-  return (
-    <div className="pst pst--premium">
-      <Image className="pst-bg" src={d.fundo.src} alt={d.fotoAlt} fill sizes="(max-width: 767px) 100vw, 768px" />
-      <h3 className="pst-title pst-title--premium">{lines(d.cardTitulo).map((l, i) => <span key={i}>{l}</span>)}</h3>
-      <ul className="pst-list">
-        {d.itens.map((it, i) => <li key={i}><Check /><span><Rich text={it} /></span></li>)}
-      </ul>
-    </div>
-  );
-}
 
 export function QuemE({ d, legal }) {
   return (
