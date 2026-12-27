@@ -4,6 +4,7 @@ import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
+import Objetivos from "./Objetivos";
 import AppFilme from "./AppFilme";
 import TopNav from "./TopNav";
 import { getPage } from "@/lib/content";
@@ -145,7 +146,7 @@ export default async function Landing({ menu = true, page = "home" }) {
         </section>
 
         <section className="dark">
-          {c.resultados1.length > 0 && <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Resultados de alunos" />}
+          <Objetivos d={c.objetivos} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} />
 
           <div className="block">
             <h2 className="display display--yellow"><Rich text={c.impede.titulo} /></h2>
