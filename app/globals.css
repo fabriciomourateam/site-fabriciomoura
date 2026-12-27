@@ -363,9 +363,31 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 @media (max-width: 767px) {
   .pain__lista { grid-template-columns: 1fr; }
   .sticky-bar__actions, .sticky-bar .btn { width: 100%; }
-  .quem__foto { height: 320px; }
-  .quem__foto img { height: 100%; object-fit: cover; object-position: 50% 12%; }
 }
 .block--quem { margin-top: 48px; }
 @media (max-width: 767px) { .prova { padding-top: 20px; } }
 .pain { background: linear-gradient(160deg, #f0b90b, #d18f00); }
+/* Foto de atleta inteira no "Quem é" (a parte de cima do arquivo é só fundo preto) */
+.quem__foto img { filter: brightness(1.22); }
+@media (max-width: 767px) {
+  .block--quem { margin-top: 24px; }
+  .quem__foto { height: auto; }
+  .quem__foto img { height: auto; margin-top: -4%; }
+  .quem__foto::after { height: 110px; }
+  .quem__texto { margin-top: -46px; }
+}
+/* "Na prática": um painel só, com linhas finas entre as situações */
+.cenas { gap: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(246,199,17,.38); background: radial-gradient(90% 60% at 0 0, #3d2e08, #14110a 60%, #0d0d0d); }
+.cenas li { padding: 20px 22px 20px 78px; border-radius: 0; background: none; }
+.cenas li::after { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; background: linear-gradient(90deg, rgba(246,199,17,.5), rgba(246,199,17,.06)); }
+.cenas li:first-child::after { display: none; }
+.cenas svg { left: 20px; top: 20px; width: 42px; height: 42px; padding: 9px; border-radius: 12px; }
+.cenas h3 { font-size: 25px; margin-bottom: 4px; }
+.pratica .cenas p { line-height: 1.42; }
+@media (min-width: 768px) { .cenas li:nth-child(2)::after { display: none; } .cenas li:nth-child(even) { border-left: 1px solid rgba(246,199,17,.18); } }
+@media (max-width: 767px) {
+  .cenas li { padding: 15px 14px 15px 68px; }
+  .cenas svg { left: 14px; top: 17px; }
+  .cenas li::after { left: 14px; right: 14px; }
+  .cenas h3 { font-size: 23px; }
+}
