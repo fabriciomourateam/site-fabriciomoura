@@ -24,19 +24,26 @@ export function ConsultoriaPremium({ d }) {
   );
 }
 
-export function QuemE({ d }) {
+export function QuemE({ d, legal }) {
   return (
-    <div className="pst pst--quem">
-      <Image className="pst-bg" src={d.fundo.src} alt={d.fotoAlt} fill sizes="(max-width: 767px) 100vw, 768px" />
-      <h3 className="pst-title pst-title--quem">{lines(d.titulo).map((l, i) => <span key={i}>{l}</span>)}</h3>
-      <p className="pst-p pst-p--1"><Rich text={d.texto} /></p>
-      <p className="pst-p pst-spec-title"><b>{d.especTitulo}</b></p>
-      <ul className="pst-spec">
-        {d.espec.map((it, i) => <li key={i}><Check /><span><Rich text={it} /></span></li>)}
-        {d.conquista && <li className="pst-trophy"><span aria-hidden="true">🏆</span><span><Rich text={d.conquista} /></span></li>}
-      </ul>
-      <p className="pst-p pst-p--2"><Rich text={d.fechamento} /></p>
-      <p className="pst-p pst-invite"><Rich text={d.convite} /></p>
+    <div className="quem">
+      <div className="quem__foto">
+        <Image src={d.foto.src} alt={d.fotoAlt} width={d.foto.w} height={d.foto.h} sizes="(max-width: 767px) 100vw, 460px" />
+      </div>
+      <div className="quem__texto">
+        <h2 className="quem__titulo">{lines(d.titulo).map((l, i) => <span key={i}>{l}</span>)}</h2>
+        <p><Rich text={d.texto} /></p>
+        <ul className="quem__numeros">
+          {d.numeros.map((x) => <li key={x.t}><strong>{x.n}</strong><span>{x.t}</span></li>)}
+        </ul>
+        <h3 className="quem__sub">{d.especTitulo}</h3>
+        <ul className="quem__espec">
+          {d.espec.map((it) => <li key={it}><Check /><span>{it}</span></li>)}
+        </ul>
+        <p><Rich text={d.fechamento} /></p>
+        <p className="quem__convite"><Rich text={d.convite} /></p>
+        {legal && <p className="quem__legal"><Rich text={legal} /></p>}
+      </div>
     </div>
   );
 }

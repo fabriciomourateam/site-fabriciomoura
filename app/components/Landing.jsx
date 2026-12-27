@@ -1,9 +1,10 @@
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import Carousel from "./Carousel";
 import BaralhoAvaliacoes from "./BaralhoAvaliacoes";
 import StickyBar from "./StickyBar";
 import { ConsultoriaPremium, QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
+import AppFilme from "./AppFilme";
 import TopNav from "./TopNav";
 import { getPage } from "@/lib/content";
 import PERSON from "@/lib/schema-person.json";
@@ -20,32 +21,31 @@ function Cta({ children, id, variant = "yellow", name, c }) {
 
 function Hero({ c }) {
   const h = c.hero;
-  const common = { alt: h.alt, priority: true, sizes: "100vw", quality: 70 };
-  const { props: { srcSet: desk } } = getImageProps({ ...common, src: h.imgDesktop.src, width: h.imgDesktop.w, height: h.imgDesktop.h });
-  const { props: { srcSet: mob, ...rest } } = getImageProps({ ...common, src: h.imgMobile.src, width: h.imgMobile.w, height: h.imgMobile.h });
+  const href = waLink(c.contato.whatsapp, c.contato.msgPadrao);
   return (
-    <section className="hero">
-      <a className="hero__link" href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} data-cta="hero-foto" aria-label="Falar no WhatsApp">
-        <picture className="hero__media">
-          <source media="(min-width: 768px)" srcSet={desk} sizes="100vw" />
-          <source media="(max-width: 767px)" srcSet={mob} sizes="100vw" />
-          <img {...rest} fetchPriority="high" />
-        </picture>
+    <section className="topo">
+      <a className="topo__foto" href={href} data-cta="hero-foto" aria-label="Falar no WhatsApp">
+        <span className="topo__marca" aria-hidden="true"><small>Consultoria</small>Premium</span>
+        <Image src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 460px, 900px" />
       </a>
-      <div className="hero__content">
+      <div className="topo__texto">
         {c.avaliacoes?.mostrar && (
-          <a className="hero__google" href="#avaliacoes">
-            <GoogleG size={20} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
+          <a className="topo__google" href="#avaliacoes">
+            <GoogleG size={18} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
           </a>
         )}
-        <h1 className="hero__title">
-          {h.selo && <span className="hero__selo">{h.selo}</span>}
-          {h.titulo}
+        <h1 className="topo__titulo">
+          {h.selo && <span className="topo__selo">{h.selo}</span>}
+          <span className="topo__ouro">{h.titulo}</span>
         </h1>
-        <h2 className="hero__subtitle">{h.subtitulo}</h2>
-        <p className="hero__text"><Rich text={h.texto} /></p>
-        <p className="hero__hint">{h.chamada}</p>
-        <Cta id="hero-cta" name="hero" c={c}>{h.botao}</Cta>
+        <h2 className="topo__sub">{h.subtitulo}</h2>
+        <a id="hero-cta" className="btn btn--yellow btn--cta btn--topo" href={href} data-cta="hero">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}
+        </a>
+        <ul className="topo__numeros">
+          {h.numeros.map((x) => <li key={x.t}><strong>{x.n}</strong><span>{x.t}</span></li>)}
+        </ul>
+        <p className="topo__apoio"><Rich text={h.texto} /></p>
       </div>
     </section>
   );
@@ -161,9 +161,10 @@ export default async function Landing({ menu = true, page = "home" }) {
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
           </div>
 
-          <div className="block">
-            <hr className="rule" />
-            <QuemE d={c.quemE} />
+          <AppFilme d={c.filme} />
+
+          <div className="block block--quem">
+            <QuemE d={c.quemE} legal={c.rodape.legal.split("\n")[0].replace("Fabricio Moura, ", "")} />
             <Cta name="quem-e" c={c}>{c.quemE.botao}</Cta>
           </div>
 
