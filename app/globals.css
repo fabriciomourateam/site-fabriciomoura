@@ -200,7 +200,7 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 
 /* ---------- Incluso (cartões de arrastar) ---------- */
 .block--incluso { max-width: 1160px; }
-.block--incluso .display { font-size: clamp(38px, 5vw, 60px); line-height: 1.1; max-width: 24ch; text-wrap: balance; }
+.block--incluso .display { max-width: 24ch; }
 .incl { margin: 12px 0 8px; }
 .incl__trilho { position: relative; list-style: none; margin: 0; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: 300px; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .incl__trilho::-webkit-scrollbar { display: none; }
@@ -273,7 +273,7 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 
 /* ---------- Texto "na prática" (páginas de campanha) ---------- */
 .pratica { padding-top: 16px; padding-bottom: 44px; text-align: left; }
-.pratica .display { text-wrap: balance; text-align: center; font-size: clamp(40px, 5vw, 60px); line-height: 1.1; max-width: 22ch; }
+.pratica .display { text-wrap: balance; text-align: center; max-width: 24ch; }
 .pratica p { font-weight: 500; font-size: 15px; line-height: 1.65; margin: 0 0 14px; color: #ddd; }
 /* situações do dia a dia (sem telas do aplicativo: elas ficam só no incluso) */
 .block .pratica__intro, .pratica .pratica__intro { max-width: 36em; margin: 0 auto 26px; font-size: 17px; line-height: 1.5; font-weight: 600; text-align: center; text-wrap: balance; }
@@ -295,6 +295,19 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 }
 
 
+
+/* ---------- Tamanhos de letra iguais em todas as partes da página de venda ---------- */
+.pain .display, .dark .display, .quem .quem__titulo { font-size: 54px; line-height: 1.1; text-wrap: balance; }
+.incl .incl__cartao h3, .cenas h3 { font-size: 28px; }
+.pain p, .dark .block p, .incl .incl__cartao p, .incl .incl__lista li, .quem .quem__texto p, .pratica .cenas p, .pratica .pratica__intro, .faq details p { font-size: 16px; }
+.block .incl__nota { font-size: 12px !important; }
+.quem .quem__texto .quem__assina { font-size: 13px; }
+.quem .quem__texto .quem__convite { font-size: 19px; }
+.dark .pratica .pratica__fecho { font-size: 23px; }
+@media (max-width: 767px) {
+  .pain .display, .dark .display, .quem .quem__titulo { font-size: 36px; }
+  .incl .incl__cartao h3, .cenas h3 { font-size: 26px; }
+}
 
 /* Depoimentos em pilha de cartas (BaralhoAvaliacoes) */
 .baralho { --coral: #ff6b5b; position: relative; display: grid; width: min(420px, calc(100% - 36px)); margin: 40px auto 72px;
