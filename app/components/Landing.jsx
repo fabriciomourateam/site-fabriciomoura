@@ -33,6 +33,11 @@ function Hero({ c }) {
         </picture>
       </a>
       <div className="hero__content">
+        {c.avaliacoes?.mostrar && (
+          <a className="hero__google" href="#avaliacoes">
+            <GoogleG size={20} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>
+          </a>
+        )}
         <h1 className="hero__title">
           {h.selo && <span className="hero__selo">{h.selo}</span>}
           {h.titulo}
@@ -61,7 +66,7 @@ function GoogleG({ size = 18 }) {
 function Avaliacoes({ d, c }) {
   if (!d?.mostrar || !d.itens?.length) return null;
   return (
-    <div className="block avaliacoes">
+    <div id="avaliacoes" className="block avaliacoes">
       <h2 className="display display--yellow">{d.titulo}</h2>
 
       <div className="avaliacoes__selo">
