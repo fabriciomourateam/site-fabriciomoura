@@ -5,7 +5,6 @@ import StickyBar from "./StickyBar";
 import Incluso from "./Incluso";
 import { QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
-import Objetivos from "./Objetivos";
 import AppFilme from "./AppFilme";
 import TopNav from "./TopNav";
 import { getPage } from "@/lib/content";
@@ -21,28 +20,15 @@ function Cta({ children, id, variant = "yellow", name, c }) {
   );
 }
 
-// Modelos do topo (hero.modelo): "estudio" (luz de estúdio e aro fino), "salao" (salão escuro fora de foco)
-// e "app" (ele ao lado do celular com a evolução do aluno).
-function Hero({ c, modelo }) {
+// Topo: ele ao lado do celular com a evolução do aluno.
+function Hero({ c }) {
   const h = c.hero;
-  const m = modelo || h.modelo;
   const href = waLink(c.contato.whatsapp, c.contato.msgPadrao);
   return (
-    <section className={`topo topo--${m}`}>
+    <section className="topo">
       <a className="topo__foto" href={href} data-cta="hero-foto" aria-label="Falar no WhatsApp">
-        {m === "salao" && (
-          <picture className="topo__cena">
-            <source media="(min-width: 768px)" type="image/avif" srcSet={`${h.cena.pc}.avif`} />
-            <source media="(min-width: 768px)" srcSet={`${h.cena.pc}.webp`} />
-            <source type="image/avif" srcSet={`${h.cena.celular}.avif`} />
-            <img src={`${h.cena.celular}.webp`} alt="" width="820" height="620" />
-          </picture>
-        )}
-        {m === "estudio" && <span className="topo__aro" aria-hidden="true" />}
         <Image className="topo__ele" src={h.foto.src} alt={h.alt} width={h.foto.w} height={h.foto.h} priority fetchPriority="high" sizes="(max-width: 767px) 430px, 760px" />
-        {m === "app" && (
-          <span className="topo__cel"><Image src={h.tela} alt="Tela de evolução do aplicativo" width={585} height={1266} priority sizes="(max-width: 767px) 150px, 280px" /></span>
-        )}
+        <span className="topo__cel"><Image src={h.tela} alt="Tela de evolução do aplicativo" width={585} height={1266} priority sizes="(max-width: 767px) 150px, 280px" /></span>
         <span className="topo__assina">Consultoria <b>Premium</b></span>
       </a>
       <div className="topo__texto">
@@ -140,7 +126,7 @@ function Schema({ c }) {
 }
 
 // page: "home" | "esportivo" | "online" (páginas de campanha em lib/defaults.js > paginas)
-export default async function Landing({ menu = true, page = "home", modelo }) {
+export default async function Landing({ menu = true, page = "home" }) {
   const c = await getPage(page);
   const wa = (msg) => waLink(c.contato.whatsapp, msg);
   return (
@@ -153,7 +139,7 @@ export default async function Landing({ menu = true, page = "home", modelo }) {
 
       <Schema c={c} />
       <main>
-        <Hero c={c} modelo={modelo} />
+        <Hero c={c} />
 
         <section className="pain">
           <h2 className="display"><Rich text={c.dor.titulo} /></h2>
@@ -163,7 +149,9 @@ export default async function Landing({ menu = true, page = "home", modelo }) {
         </section>
 
         <section className="dark">
-          <Objetivos d={c.objetivos} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} />
+          <div id="resultados">
+            {c.resultados1.length > 0 && <Carousel images={c.resultados1} href={waLink(c.contato.whatsapp, c.contato.msgPadrao)} variant="tall" label="Resultados de alunos" />}
+          </div>
 
           <div className="block">
             <h2 className="display display--yellow"><Rich text={c.impede.titulo} /></h2>
