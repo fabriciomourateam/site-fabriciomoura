@@ -43,7 +43,6 @@ function Hero({ c }) {
         <p className="hero__text"><Rich text={h.texto} /></p>
         <p className="hero__hint">{h.chamada}</p>
         <Cta id="hero-cta" name="hero" c={c}><svg viewBox="0 0 32 32" aria-hidden="true"><path d={WA_ICON} /></svg>{h.botao}</Cta>
-        <p className="hero__abre">{h.abre}</p>
         {c.avaliacoes?.mostrar && (
           <a className="hero__google" href="#avaliacoes">
             <GoogleG size={18} /><strong>{c.avaliacoes.nota}</strong><span className="estrelas" aria-hidden="true">★★★★★</span><span>{c.avaliacoes.resumo.replace("Mais de ", "+").replace(" no Google", "")}</span>

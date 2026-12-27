@@ -357,16 +357,15 @@ body:has(.sticky-bar.is-visible) { --bar-h: 72px; }
 .pain__lista li { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px; background: #14110a; color: #fff; font-size: 17px; line-height: 1.35; font-weight: 600; text-align: left; }
 .pain__lista b, .pain__lista strong { color: var(--yellow); }
 .pain__lista li::before { content: "?"; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: #14110a; font-family: var(--f-display); font-size: 21px; }
-.hero__abre { margin: 9px 0 0; font-size: 13px; color: #cfcfcf; }
 .baralho { --coral: #f5b400; }
 .sticky-bar .btn { font-size: 15px; min-height: 52px; }
 .incl__som { bottom: auto !important; top: 12px; right: 12px; left: auto !important; transform: none !important; }
 @media (max-width: 767px) {
   .pain__lista { grid-template-columns: 1fr; }
-  .hero__abre { text-align: center; font-size: 13px; }
   .sticky-bar__actions, .sticky-bar .btn { width: 100%; }
   .quem__foto { height: 320px; }
   .quem__foto img { height: 100%; object-fit: cover; object-position: 50% 12%; }
 }
 .block--quem { margin-top: 48px; }
 @media (max-width: 767px) { .prova { padding-top: 20px; } }
+.pain { background: linear-gradient(160deg, #f0b90b, #d18f00); }
