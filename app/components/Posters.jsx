@@ -40,7 +40,7 @@ export function QuemE({ d, legal }) {
         <div className="quem__fala">
           <p><Rich text={d.fechamento} /></p>
           <p className="quem__convite"><Rich text={d.convite} /></p>
-          <p className="quem__assina"><strong>Fabricio Moura</strong>{legal && <span><Rich text={legal} /></span>}</p>
+          <p className="quem__assina"><strong>Fabricio Moura</strong>{legal && legal.split(" | ").map((l) => <span key={l}><Rich text={l} /></span>)}</p>
         </div>
       </div>
     </div>

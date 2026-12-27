@@ -176,10 +176,21 @@ export default async function Landing({ menu = true, page = "home" }) {
             <div className="block pratica">
               <h2 className="display display--yellow"><Rich text={c.pratica.titulo} /></h2>
               {c.pratica.texto && <Paragraphs text={c.pratica.texto} />}
-              {c.pratica.passos?.length > 0 && (
-                <ol className="passos">
-                  {c.pratica.passos.map((x) => <li key={x.t}><h3>{x.t}</h3><p><Rich text={x.d} /></p></li>)}
-                </ol>
+              {c.pratica.intro && <p className="pratica__intro"><Rich text={c.pratica.intro} /></p>}
+              {c.pratica.cenas?.length > 0 && (
+                <>
+                  <ul className="cenas">
+                    {c.pratica.cenas.map((x) => (
+                      <li key={x.q}>
+                        <h3>{x.q}</h3>
+                        <p><Rich text={x.a} /></p>
+                        <img src={`/img/app/pratica-${x.img}.webp`} alt="" width="569" height="396" loading="lazy" />
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="pratica__fecho"><Rich text={c.pratica.fecho} /></p>
+                  <Cta name="pratica" c={c}>{c.pratica.botao}</Cta>
+                </>
               )}
             </div>
           )}
