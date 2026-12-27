@@ -5,7 +5,6 @@ import StickyBar from "./StickyBar";
 import Incluso from "./Incluso";
 import { QuemE } from "./Posters";
 import { waLink } from "@/lib/site";
-import AppFilme from "./AppFilme";
 import TopNav from "./TopNav";
 import { getPage } from "@/lib/content";
 import PERSON from "@/lib/schema-person.json";
@@ -162,11 +161,9 @@ export default async function Landing({ menu = true, page = "home" }) {
 
           <div className="block block--incluso">
             <h2 className="display"><Rich text={c.incluso.titulo} strongClass="display--yellow" /></h2>
-            <Incluso d={c.incluso} />
+            <Incluso d={c.incluso} filme={c.filme} />
             <Cta name="incluso" c={c}>{c.incluso.botao}</Cta>
           </div>
-
-          <AppFilme d={c.filme} />
 
           <div className="block block--quem">
             <QuemE d={c.quemE} legal={c.rodape.legal.split("\n")[0].replace("Fabricio Moura, ", "")} />
